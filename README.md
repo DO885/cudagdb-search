@@ -59,10 +59,10 @@ jump_to_error B.elements[0]@256
 デバッグを行い、エラーの原因を特定します（この場合、`i * A.width + j`が誤って`i * A.height + j`となっています）。
 
 ```
-CUDA thread hit Breakpoint 35, 0x00007fffd72750f0 in CalculateProduct (B=..., C=..., row=8, col=1) at src/matrix_mul.cu:14
+CUDA thread hit Breakpoint 35, 0x00007fffd72750f0 in CalculateProduct (B=..., C=..., row=8, col=1) at matrix_mul.cu:14
 14          return value;
 (cuda-gdb) step
-MatrixMulKernel<<<(1,1,1),(1,1,1)>>> (A=..., B=..., C=...) at src/matrix_mul.cu:21
+MatrixMulKernel<<<(1,1,1),(1,1,1)>>> (A=..., B=..., C=...) at matrix_mul.cu:21
 21                  int index = i * A.height + j;
 (cuda-gdb) info locals
 product = 144
